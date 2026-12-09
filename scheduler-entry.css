@@ -1,0 +1,17 @@
+.await-entry > :not(#entry){display:none!important}
+#entry{display:none}
+.await-entry #entry{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:24px;background:radial-gradient(ellipse at 20% 75%,#dfefec,transparent 52%),#f2f5f8}
+.entry-card{width:min(840px,100%);display:grid;grid-template-columns:1fr 1.12fr;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:white;box-shadow:0 18px 60px #172a4512}
+.entry-art{display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:38px 32px;background:#182e4c;color:white}
+.entry-art span{font-size:11px;letter-spacing:.2em;color:#ace6d9}
+.entry-art strong{font-size:28px;line-height:1.4;font-weight:620}
+#entry-form{padding:clamp(28px,5vw,54px);display:grid}
+#entry-title{font-size:26px}
+#entry-form p,#entry-form small{color:var(--muted)}
+#entry-form p{margin:6px 0 15px}
+#entry-form label{margin:14px 0 6px;font-weight:600}
+#entry-form input{height:44px;width:100%}
+#entry-form button{display:flex;justify-content:space-between;background:#182e4c;color:white;border:0;margin:25px 0 12px;padding:12px 16px}
+#entry-form button:hover{background:#234666}
+#entry-form button span{color:#87decd}
+@media(max-width:620px){.entry-card{grid-template-columns:1fr}.entry-art{padding:20px 26px;gap:8px}.entry-art svg,.entry-art br{display:none}.entry-art strong{font-size:19px}}
