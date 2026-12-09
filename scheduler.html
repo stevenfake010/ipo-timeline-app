@@ -4,8 +4,25 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>港股 IPO · 项目排程</title>
   <link rel="stylesheet" href="scheduler.css?v=0.19.0">
+  <link rel="stylesheet" href="scheduler-entry.css?v=1">
 </head>
-<body id="appShell">
+<body id="appShell" class="await-entry">
+<main id="entry" aria-labelledby="entry-title">
+  <div class="entry-card">
+    <div class="entry-art" aria-hidden="true">
+      <span>IPO &nbsp;/&nbsp; TIMELINE</span>
+      <svg viewBox="0 0 320 190" fill="none"><g stroke="#ffffff" opacity=".13"><path d="M0 35H320M0 75H320M0 115H320M0 155H320M40 0V190M100 0V190M160 0V190M220 0V190M280 0V190"/></g><g stroke-linecap="round" stroke-width="10"><path stroke="#79d6c1" d="M20 155h75m-13-40h73m-17-40h84"/><path stroke="#d4f4ed" d="M202 35h78"/></g></svg>
+      <strong>港股 IPO<br>项目排程工作台</strong>
+    </div>
+    <form id="entry-form">
+      <h1 id="entry-title">登录工作台</h1><p>填写姓名和工号，进入项目排程。</p>
+      <label for="entry-name">姓名</label><input id="entry-name" autocomplete="off" maxlength="80" required placeholder="请输入姓名">
+      <label for="entry-number">工号</label><input id="entry-number" type="text" autocomplete="off" maxlength="80" required placeholder="请输入工号">
+      <button type="submit">进入工作台 <span aria-hidden="true">→</span></button>
+      <small>仅在当前标签页登记，不上传姓名或工号。</small>
+    </form>
+  </div>
+</main>
 <header class="topbar">
   <div class="brand"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#182e4c"/><path d="M7 24h8m-3-6h12m-3-6h8" fill="none" stroke="#87decd" stroke-width="3" stroke-linecap="round"/></svg><span>港股 IPO</span><i></i><h1>项目排程</h1></div>
   <nav aria-label="工作区"><button id="presentation" aria-pressed="false">演示视图</button><details class="menu" id="fileMenu"><summary>方案文件</summary><div><button id="openImport">导入方案</button><button id="exportPlan">导出方案</button></div></details><input type="file" id="importPlan" accept=".json,application/json" hidden></nav>
@@ -51,6 +68,7 @@
   <aside id="inspector" class="inspector" aria-label="事件详情"><div class="heading"><h2>事件详情</h2><button id="closeInspector" aria-label="关闭详情">×</button></div><div id="eventDetails"></div></aside>
 </div>
 <div id="toast" role="status" hidden></div>
+<script src="scheduler-entry.js?v=1"></script>
 <script src="scheduler-engine.js?v=0.18.0"></script>
 <script src="scheduler-draft.js?v=0.1.0"></script>
 <script src="scheduler-rule-revision.js?v=0.2.0"></script>
