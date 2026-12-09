@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>港股 IPO · 项目排程</title>
-  <link rel="stylesheet" href="scheduler.css?v=0.19.0">
+  <link rel="stylesheet" href="scheduler.css?v=0.20.0">
   <link rel="stylesheet" href="scheduler-entry.css?v=1">
 </head>
 <body id="appShell" class="await-entry">
@@ -69,6 +69,14 @@
 </div>
 <div id="toast" role="status" hidden></div>
 <script src="scheduler-entry.js?v=1"></script>
+<dialog id="createDialog" aria-labelledby="createTitle">
+  <form id="createForm">
+    <header><small>IPO &nbsp;/&nbsp; 项目排程</small><h2 id="createTitle">新建排程方案</h2><p>设定关键日期，作为这份时间表的起点。</p></header>
+    <section><label id="createModeLabel">财务数据安排<select id="createMode"><option value="complete">一次提供完整数据</option><option value="staged">分两阶段提供数据</option></select></label>
+    <div id="createDates"></div><p id="createHint" role="status"></p></section>
+    <footer><button type="button" id="createCancel">取消</button><button id="createConfirm" type="submit">创建方案</button></footer>
+  </form>
+</dialog>
 <script src="scheduler-engine.js?v=0.18.0"></script>
 <script src="scheduler-draft.js?v=0.1.0"></script>
 <script src="scheduler-rule-revision.js?v=0.2.0"></script>
@@ -84,7 +92,7 @@
 <script src="scheduler-execution-revision.js?v=0.17.0"></script>
 <script src="scheduler-event-responsibilities.js?v=1"></script>
 <script src="scheduler-financial-planning.js?v=2026-11-27-roles"></script>
-<script src="scheduler-app.js?v=0.19.1"></script>
+<script src="scheduler-app.js?v=0.20.0"></script>
 </body>
 </html>
 

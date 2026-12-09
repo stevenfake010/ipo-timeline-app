@@ -60,6 +60,24 @@ function boot(db,cloud,workerGlobals={}){
   return {els,state,window,read};
 }
 
+test('新建弹窗取消不保存；两种财务安排仅在日期齐备并确认后创建',()=>{
+  for(const mode of ['complete','staged']){
+    const box=boot(),u=box.els,dlg=u.createDialog;
+    dlg.showModal=()=>{dlg.open=true;};dlg.close=()=>{dlg.open=false;};
+    u.newPlan.onclick();assert(dlg.open);u.createCancel.onclick();assert.equal(box.read(),null);
+    u.newPlan.onclick();u.createMode.onchange({target:{value:mode}});
+    const keys=[...u.createDates.innerHTML.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(keys.length,mode==='complete'?4:6);
+    const submit=()=>u.createForm.onsubmit({preventDefault(){}});
+    submit();assert(dlg.open);assert.equal(box.read(),null);
+    for(const key of keys)u.createDates.oninput({target:{dataset:{key},value:'2026-12-10'}});
+    submit();assert(!dlg.open);const db=box.read(),p=db.plans.find(x=>x.id===db.currentId);
+    assert.equal(db.plans.length,2);assert.equal(p.template.financialStrategy.mode,mode);
+    assert.equal(Object.keys(p.settings.anchorDates).length,mode==='complete'?4:5);
+    assert.equal(p.settings.financialBaseDate,mode==='staged'?'2026-12-10':undefined);
+  }
+});
+
 test('调周只改一个日期，失败不写入；放弃恢复原预览，采用后写入历史',()=>{
   const p=plan('p','调周',true);
   const event=(id,fixed,from)=>({id,name:id,code:id,threadId:'t',dateMode:fixed?'anchor_input':'calculated',dependencies:from?[{id:from+id,predecessorEventId:from,minLag:1,targetLag:null,maxLag:null,unit:'calendar_day',calendar:'inherit',strength:'hard'}]:[]});
