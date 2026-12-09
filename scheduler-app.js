@@ -52,7 +52,48 @@
       db.plans.push(p);db.currentId=p.id;selected=null;save();render();status('已创建新方案。确认财务数据可用日后即可排程，原方案保留。','warning');
     }catch(e){render();status(e.message,'error');}
   }
-  async function newPlan(){if(libraryLoading){toast('正在读取已发布规则，请稍候');return;}if(libraryError){status(libraryError,'error');return;}if(window.IPOLibraryCloud&&window.IPO_CLOUD_CONFIG?.enabled)await refreshCloud();stop();const p=blank();applyLibrary(p);db.plans.push(p);db.currentId=p.id;selected=null;save();render();}
+  let creation=null,startupCloud=null;
+  async function newPlan(){
+    const dlg=$('createDialog');if(dlg.open)return;
+    const draft={dates:{},p:null};creation=draft;
+    $('createHint').textContent='正在准备日期选项…';$('createDates').innerHTML='';$('createConfirm').disabled=true;$('createModeLabel').hidden=true;dlg.showModal();
+    try{
+      if(libraryLoading)await startupCloud;
+      else if(window.IPOLibraryCloud&&window.IPO_CLOUD_CONFIG?.enabled)await refreshCloud();
+      if(creation!==draft||!dlg.open)return;
+      if(libraryError)throw Error(libraryError);
+      const p=blank();applyLibrary(p);draft.p=p;$('createMode').value='complete';
+      $('createModeLabel').hidden=!p.financialBaseTemplate;$('createHint').textContent='';drawCreateDates();$('createConfirm').disabled=false;
+    }catch(e){if(creation===draft)$('createHint').textContent=e.message;}
+  }
+  function drawCreateDates(){
+    const {p,dates}=creation,anchors=p.template.events.filter(e=>e.dateMode==='anchor_input');
+    const fields=anchors.map(e=>[e.id,e.name]);
+    if(p.template.financialStrategy?.mode==='staged')fields.splice(fields.findIndex(([id])=>id===p.template.financialStrategy.firstAnchorId),0,['firstBase','首批财务数据基准日']);
+    $('createDates').innerHTML=fields.map(([id,name])=>`<label>${esc(name)}<input type="date" required data-key="${esc(id)}" value="${esc(dates[id]||'')}"></label>`).join('');
+  }
+  $('createDates').oninput=e=>{if(creation&&e.target.dataset.key){creation.dates[e.target.dataset.key]=e.target.value;$('createHint').textContent='';}};
+  $('createMode').onchange=e=>{
+    const p=creation?.p;if(!p?.financialBaseTemplate)return;
+    p.template=window.IPOFinancialPlanning.create(p.financialBaseTemplate,e.target.value);
+    p.fingerprint=fingerprint(p.template);p.conferenceAgenda=copy(p.template.conferenceAgenda||p.conferenceAgenda);
+    $('createHint').textContent='';drawCreateDates();
+  };
+  $('createCancel').onclick=()=>{$('createDialog').close();creation=null;};
+  $('createDialog').oncancel=()=>{creation=null;};
+  $('createForm').onsubmit=e=>{
+    e.preventDefault();if(!creation?.p)return;
+    const {p,dates}=creation,anchors=p.template.events.filter(e=>e.dateMode==='anchor_input'),staged=p.template.financialStrategy?.mode==='staged';
+    if(anchors.some(a=>!dates[a.id])||(staged&&!dates.firstBase))return;
+    const byCode=c=>dates[anchors.find(a=>a.code===c)?.id],f=p.template.financialStrategy;
+    const reversed=(a,b)=>a&&b&&a>b;
+    const err=reversed(byCode('EVT-002'),dates[p.settings.a1Id])?'A1 申报日不能早于项目启动会。':
+      reversed(byCode('EVT-153'),dates[f?.fullAnchorId])?'完整数据可用日不能早于申报基准日。':
+      staged&&(reversed(dates.firstBase,byCode('EVT-153'))||reversed(dates.firstBase,dates[f.firstAnchorId])||reversed(dates[f.firstAnchorId],dates[f.fullAnchorId]))?'请检查首批数据日期：基准日不能晚于可用日，首批日期不能晚于对应的完整报告期日期。':'';
+    if(err){$('createHint').textContent=err;return;}
+    p.settings.anchorDates=Object.fromEntries(anchors.map(a=>[a.id,dates[a.id]]));if(staged)p.settings.financialBaseDate=dates.firstBase;
+    creation=null;$('createDialog').close();stop();db.plans.push(p);db.currentId=p.id;selected=null;save();render();
+  };
   function currentResult(){return plan()?.pending||plan()?.result;}
   function movable(p,r,e){return !!(r&&e?.dateMode==='calculated'&&!r.settings.releaseAnchorId&&!r.settings.locks?.[e.id]&&!r.settings.anchorDates?.[e.id]&&(!p.dirty||p.pending));}
   function moveWeeks(dates){
@@ -361,6 +402,6 @@
   }
   // 先用内置包把界面画出来（不再等云端），云端回来后再补上默认库并换掉空白方案的快照。
   start();
-  if(window.IPOLibraryCloud)refreshCloud({quiet:true,upgradePristine:true});
+  if(window.IPOLibraryCloud)startupCloud=refreshCloud({quiet:true,upgradePristine:true});
 })();
 

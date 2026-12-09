@@ -18,3 +18,17 @@ main{min-width:0;padding:22px var(--edge) 36px;max-width:2400px;width:100%;margi
 @media(max-width:950px){:root{--rail:230px;--row:151px;--col:143px;--edge:14px}.stats{gap:8px}.stats>div{padding-left:10px}.overview{padding:17px}.milestones>div{padding:10px 12px}.legend{gap:6px}}
 @media(max-width:700px){:root{--edge:12px;--row:126px;--col:138px}.topbar{height:52px}.brand{gap:6px;font-size:14px}.brand h1{font-size:13px}.brand-mark{width:27px}.topbar nav{gap:4px}.topbar nav button,.topbar nav summary{font-size:12px;padding:4px 7px}.workspace{display:flex;flex-direction:column}.settings{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}.settings-body{padding:12px 15px}.settings-footer{padding:10px 15px}.settings label{margin:7px 0}#anchorInputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}main{padding-top:12px}.overview{flex-wrap:wrap;gap:12px}.stats strong{font-size:19px}.stats span{font-size:10px}.milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.milestones>div{min-width:0;padding:6px 11px}.pending{align-items:flex-start;flex-direction:column}.board{max-height:60dvh}.presenting .board{max-height:65dvh}.inspector{top:58px}.toolbar{gap:5px;padding:0 9px 8px}.toolbar select,.toolbar input,.toolbar .menu>summary{font-size:12px;min-height:32px}.toolbar input{flex:1;width:100px}.legend{font-size:10px}.section-head{padding:10px}.overview h2{font-size:21px}}
 @media(prefers-reduced-motion:no-preference){button,summary{transition:background-color .12s,border-color .12s}}
+#createDialog{width:min(540px,calc(100% - 32px));max-height:88dvh;padding:0;border:1px solid var(--line);border-radius:16px;color:var(--ink);background:#fff;box-shadow:0 24px 88px #11284038}
+#createDialog::backdrop{background:#14284270;backdrop-filter:blur(3px)}
+#createForm header{padding:24px 28px;color:white;background:linear-gradient(110deg,#182e4c,#23465a)}
+#createForm header small{color:#9bdacb;letter-spacing:.12em}
+#createForm h2{font-size:23px;margin:8px 0 4px}
+#createForm header p{color:#d9e5ec}
+#createForm section{padding:20px 28px}
+#createForm label{display:grid;gap:6px;font-weight:560}
+#createForm input,#createForm select{width:100%;height:42px}
+#createDates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:16px}
+#createHint:not(:empty){margin-top:12px;color:#86531d}
+#createForm footer{padding:14px 28px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line)}
+#createConfirm{background:#182e4c;color:white;border-color:#182e4c}
+@media(max-width:450px){#createDates{grid-template-columns:1fr}#createForm header,#createForm section{padding:16px 20px}}
