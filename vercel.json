@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    { "src": "api/workspace.js", "use": "@vercel/node", "config": { "includeFiles": ["scheduler.html", "scheduler*.js", "scheduler*.css", "cloud-config.js"] } }
+  ],
+  "routes": [
+    { "src": "/api/workspace", "dest": "/api/workspace.js" },
+    { "src": "/(.*)", "dest": "/api/workspace.js?asset=$1" }
+  ]
+}
